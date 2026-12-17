@@ -15,6 +15,7 @@ a.back { text-decoration:none; font-weight:500; }
 h1 { font-size:2.2rem; margin-top:20px; letter-spacing:-0.02em; line-height:1.2; }
 .sub { color:var(--muted); margin-top:6px; font-size:1.05rem; }
 .tags { margin-top:14px; display:flex; gap:6px; flex-wrap:wrap; }
+.codebtn { display:inline-block; margin-top:16px; background:var(--accent); color:#fff; padding:10px 18px; border-radius:8px; text-decoration:none; font-weight:500; }
 .tags span { font-size:0.78rem; background:#eef3f9; color:var(--accent); padding:2px 10px; border-radius:999px; }
 h2 { font-size:1.3rem; margin:48px 0 12px; }
 h3 { font-size:1.05rem; margin:20px 0 4px; }
@@ -49,6 +50,7 @@ footer { margin-top:64px; color:var(--muted); font-size:0.9rem; border-top:1px s
 <h1>Building Plan</h1>
 <p class="sub">A Python tool that designs the site and structure for a multistory building in Durham, NC &middot; Duke EGR 105 team project &middot; Fall 2026</p>
 <div class="tags"><span>Python</span><span>NumPy</span><span>pandas</span><span>Matplotlib</span><span>Streamlit</span><span>Structural design</span></div>
+<a class="codebtn" href="https://github.com/finnduzan/egr105-building-plan">View the code on GitHub &rarr;</a>
 
 <h2>Overview</h2>
 <p>Before a building goes up, the sloped lot has to be graded flat, and the columns, footings and frame have to be sized to carry gravity and wind loads safely. Our four-person team wrote a program that does all of this from a few inputs: the building's footprint area, number of stories and story height.</p>
@@ -79,7 +81,7 @@ footer { margin-top:64px; color:var(--muted); font-size:0.9rem; border-top:1px s
   <figcaption>Cut (+) and fill (&minus;) volume per cell at the cheapest elevation. The high ground in the middle is cut and moved to the low ground on the east side.</figcaption>
 </figure>
 <figure>
-  <img src="IMG_6675.jpeg" alt="Hand sketch of an elevation grid, its difference grid and its volume grid">
+  <img src="https://raw.githubusercontent.com/finnduzan/egr105-building-plan/main/d_ms/IMG_6675.jpeg" alt="Hand sketch of an elevation grid, its difference grid and its volume grid">
   <figcaption>My planning sketch: existing elevations &rarr; difference from the proposed grade &rarr; volume per cell (25 ft &times; 25 ft cells).</figcaption>
 </figure>
 
