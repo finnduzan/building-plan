@@ -1,50 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Building Plan — Finn Duzan</title>
-  <style>
-    :root { --ink:#1a1d23; --muted:#5b6270; --line:#e3e6eb; --bg:#fbfbfc; --accent:#00539b; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-           color: var(--ink); background: var(--bg); line-height: 1.65; }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
-    a.back { color: var(--accent); text-decoration: none; font-weight: 500; }
-    h1 { font-size: 2.1rem; margin-top: 20px; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); margin-top: 4px; }
-    h2 { font-size: 1.25rem; margin: 40px 0 10px; }
-    p, li { font-size: 1.04rem; }
-    ul { margin-left: 20px; }
-    img { width: 100%; border: 1px solid var(--line); border-radius: 8px; margin: 14px 0; }
-    .btn { display: inline-block; margin-top: 12px; background: var(--accent); color: #fff;
-           padding: 10px 18px; border-radius: 8px; text-decoration: none; font-weight: 500; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Plan | Finn Duzan</title>
+<meta name="description" content="Python design tool for a multistory building in Durham, NC: site grading, columns, footings and wind checks. Duke EGR 105 team project.">
+<style>
+:root { --ink:#1a1d23; --muted:#5b6270; --line:#e3e6eb; --bg:#fbfbfc; --card:#fff; --accent:#00539b; --pass:#1a7f37; }
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.65; }
+.wrap { max-width:800px; margin:0 auto; padding:48px 24px 80px; }
+a { color:var(--accent); }
+a.back { text-decoration:none; font-weight:500; }
+h1 { font-size:2.2rem; margin-top:20px; letter-spacing:-0.02em; line-height:1.2; }
+.sub { color:var(--muted); margin-top:6px; font-size:1.05rem; }
+.tags { margin-top:14px; display:flex; gap:6px; flex-wrap:wrap; }
+.tags span { font-size:0.78rem; background:#eef3f9; color:var(--accent); padding:2px 10px; border-radius:999px; }
+h2 { font-size:1.3rem; margin:48px 0 12px; }
+h3 { font-size:1.05rem; margin:20px 0 4px; }
+p, li { font-size:1.03rem; }
+p + p { margin-top:10px; }
+ul, ol { margin:8px 0 0 22px; }
+li { margin-bottom:4px; }
+figure { margin:18px 0; }
+figure img { width:100%; border:1px solid var(--line); border-radius:8px; background:#fff; display:block; }
+figcaption { color:var(--muted); font-size:0.9rem; margin-top:6px; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-top:16px; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+.stat .v { font-size:1.35rem; font-weight:650; }
+.stat .l { color:var(--muted); font-size:0.88rem; }
+.roles { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:12px; }
+.role { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+.role.mine { border-color:var(--accent); border-width:2px; }
+.role b { display:block; }
+.role span { color:var(--muted); font-size:0.95rem; }
+table { width:100%; border-collapse:collapse; margin-top:12px; font-size:0.96rem; background:var(--card); }
+th, td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+.ok { color:var(--pass); font-weight:600; }
+.no { color:#b42318; font-weight:600; }
+footer { margin-top:64px; color:var(--muted); font-size:0.9rem; border-top:1px solid var(--line); padding-top:16px; }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <a class="back" href="/">← Finn Duzan</a>
+<div class="wrap">
+<a class="back" href="/">&larr; Finn Duzan</a>
 
-    <h1>Building Plan</h1>
-    <p class="sub">EDIT: one-line summary · Month 2026</p>
+<h1>Building Plan</h1>
+<p class="sub">A Python tool that designs the site and structure for a multistory building in Durham, NC &middot; Duke EGR 105 team project &middot; Fall 2026</p>
+<div class="tags"><span>Python</span><span>NumPy</span><span>pandas</span><span>Matplotlib</span><span>Streamlit</span><span>Structural design</span></div>
 
-    <h2>Overview</h2>
-    <p>EDIT: What is it, who is it for, and what problem does it solve?</p>
+<h2>Overview</h2>
+<p>Before a building goes up, the sloped lot has to be graded flat, and the columns, footings and frame have to be sized to carry gravity and wind loads safely. Our four-person team wrote a program that does all of this from a few inputs: the building's footprint area, number of stories and story height.</p>
+<p>The program reads a surveyed elevation grid from Excel, finds the cheapest finished grade, then searches for the widest column spacing that still passes every structural check. It reports the column size, footing size and reinforcement, wind results and material costs. A Streamlit web app puts the whole design on one page with a pass/fail table for every check.</p>
 
-    <h2>The plan</h2>
-    <!-- Upload your drawings into this repo, then change the file names below -->
-    <img src="plan-1.png" alt="Floor plan">
-    <a class="btn" href="building-plan.pdf">View full plan (PDF)</a>
+<h2>Result for the default building</h2>
+<p>10,000 ft&sup2; footprint &middot; 5 stories &middot; 13 ft per story</p>
+<div class="stats">
+  <div class="stat"><div class="v">$9,214.81</div><div class="l">Lowest-cost site grading</div></div>
+  <div class="stat"><div class="v">16.67 ft</div><div class="l">Column spacing (6 bays)</div></div>
+  <div class="stat"><div class="v">14 in</div><div class="l">Square column, 1.22% steel</div></div>
+  <div class="stat"><div class="v">99 &times; 22 in</div><div class="l">Footing width &times; thickness</div></div>
+  <div class="stat"><div class="v">4,367 psf</div><div class="l">Soil pressure (limit 4,500)</div></div>
+  <div class="stat"><div class="v" style="color:var(--pass)">All pass</div><div class="l">Capacity, shear, bending, uplift, bearing</div></div>
+</div>
 
-    <h2>Key decisions</h2>
-    <ul>
-      <li>EDIT: a design choice and why you made it</li>
-      <li>EDIT: a constraint you worked around (budget, code, space)</li>
-      <li>EDIT: tools you used (CAD software, Excel, etc.)</li>
-    </ul>
+<h2>My part: cut and fill, and the web app</h2>
+<p>I owned the site-grading module. The lot is surveyed as a 20 &times; 20 grid of elevations. For each proposed finished elevation, the program subtracts it from the existing ground to get the cut (+) or fill (&minus;) depth in every cell, converts that to cubic yards, and prices the earthwork:</p>
+<ul>
+  <li>Soil moved within the site: <b>$5/yd&sup3;</b></li>
+  <li>Extra cut hauled away: <b>$15/yd&sup3;</b></li>
+  <li>Extra fill trucked in: <b>$25/yd&sup3;</b></li>
+</ul>
+<p style="margin-top:10px">Compacted fill takes up less space than the loose soil it came from, so fill volumes are scaled up by 15%. The search steps the elevation in 2-inch increments and stops once fill exceeds cut, since raising the site further can only cost more. The cheapest grade landed 0.33 ft below the starting level, with 892.84 yd&sup3; of cut and 864.20 yd&sup3; of fill. That's almost balanced, which makes sense because moving soil on site is the cheapest option.</p>
 
-    <h2>What I learned</h2>
-    <p>EDIT: two or three sentences. This is the part reviewers remember.</p>
-  </div>
+<figure>
+  <img src="plot.png" alt="Contour plot of cut and fill volume per cell across the site">
+  <figcaption>Cut (+) and fill (&minus;) volume per cell at the cheapest elevation. The high ground in the middle is cut and moved to the low ground on the east side.</figcaption>
+</figure>
+<figure>
+  <img src="IMG_6675.jpeg" alt="Hand sketch of an elevation grid, its difference grid and its volume grid">
+  <figcaption>My planning sketch: existing elevations &rarr; difference from the proposed grade &rarr; volume per cell (25 ft &times; 25 ft cells).</figcaption>
+</figure>
+
+<p>I also built the Streamlit web app. You choose the sample elevation workbook or upload your own, enter the building inputs and click Run. The app shows a summary banner, a tab for each design role, the contour plot, a pass/fail table for every check and every column spacing the search tried. It gives clear messages for bad inputs, bad workbooks and buildings with no feasible design. It calls the same functions as the command-line program, so both always give the same answers.</p>
+
+<h2>How the pieces fit together</h2>
+<div class="roles">
+  <div class="role mine"><b>Cut and fill + web app</b><span>Finn Duzan</span></div>
+  <div class="role"><b>Column design</b><span>Advaith Sunkari</span></div>
+  <div class="role"><b>Footing design</b><span>Marvin Hernandez</span></div>
+  <div class="role"><b>Wind resistance + integration</b><span>Leo Brown</span></div>
+</div>
+<ol style="margin-top:14px">
+  <li><b>Grade the site</b> once and lock in the cheapest elevation.</li>
+  <li><b>Size the columns</b> using load and resistance factor design (LRFD): factor the dead and live loads, then check axial capacity for each candidate spacing.</li>
+  <li><b>Size the footing</b>: width from soil bearing (4,500 psf), thickness from one-way and two-way (punching) shear, and steel from bending.</li>
+  <li><b>Check wind</b>: wind pressure that increases with height creates an overturning moment. The program checks uplift at the windward column and soil bearing at the leeward column.</li>
+  <li>If anything fails, <b>try the next smaller column spacing</b> and repeat until everything passes or no options are left.</li>
+</ol>
+
+<h2>Testing</h2>
+<table>
+  <tr><th>Building</th><th>Result</th></tr>
+  <tr><td>10,000 ft&sup2;, 5 stories, 13 ft</td><td><span class="ok">Passes</span> at 16.67 ft spacing</td></tr>
+  <tr><td>10,000 ft&sup2;, 15 stories, 13 ft</td><td><span class="ok">Passes</span> only after spacing drops to 10 ft (soil pressure 4,249 psf)</td></tr>
+  <tr><td>40,000 ft&sup2;, 30 stories, 15 ft</td><td><span class="no">No feasible design</span>: no column size carries the load</td></tr>
+  <tr><td>300 ft&sup2;, 2 stories, 10 ft</td><td><span class="no">No feasible design</span>: too small for two 10 ft bays</td></tr>
+  <tr><td>Negative area, 0 stories, 0 ft</td><td>Invalid-input message listing all three problems</td></tr>
+</table>
+
+<h2>What I learned</h2>
+<p>The hardest part was not any single formula. It was getting four people's code to agree on units, inputs and outputs so the integrated search could pass results from one role to the next. Writing the shared assumptions into a single <code>common.py</code> file early saved us from a lot of mismatches. Building the web app also taught me that showing why a design failed is just as useful as showing that it passed.</p>
+
+<h2>Next steps</h2>
+<ul>
+  <li>Let users change wind speed, footing depth and cost rates in the app</li>
+  <li>Support rectangular footprints, not just squares</li>
+  <li>Design edge and corner columns, not just interior ones</li>
+  <li>Automate the test cases with pytest</li>
+</ul>
+
+<footer>Team project for EGR 105 at Duke University. Thanks to the EGR 105 teaching team and TAs.</footer>
+</div>
 </body>
 </html>
